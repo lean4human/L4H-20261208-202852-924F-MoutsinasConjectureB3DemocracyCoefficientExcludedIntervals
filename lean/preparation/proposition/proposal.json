@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is a finite unweighted simple directed graph with $m>0$ arcs. It may be disconnected and may contain both arcs of an opposite pair.",
+      "id": "digraph-domain",
+      "lean_fragment": "MoutsinasIsUnweightedDigraph A →\n    0 < moutsinasArcCount A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The forward level vector $g$ minimizes $\\|Mx-d\\|_2$ and has least Euclidean norm among those minimizers.",
+      "id": "forward-levels",
+      "lean_fragment": "(∀ x, moutsinasForwardResidual A g ≤ moutsinasForwardResidual A x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),",
+      "id": "forward-democracy",
+      "lean_fragment": "1 - (∑ i, ∑ j, A i j * (g j - g i)) / moutsinasArcCount A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad \\eta_b(G)=\\eta_f(G^{\\mathsf T}),",
+      "id": "backward-democracy",
+      "lean_fragment": "moutsinasForwardDemocracy Aᵀ γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(0,2/m)\\cup(2/m,3/m)",
+      "id": "open-intervals",
+      "lean_fragment": "η ∉ Set.Ioo 0 (2 / m) ∪ Set.Ioo (2 / m) (3 / m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb125a812120d6423453413a08ca270f9e31db45",
+  "reading": {
+    "en": {
+      "contribution": "For every finite unweighted simple digraph with positive arc count, the proposition asks whether both directional coefficients avoid the two open intervals.",
+      "credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis, arXiv:1908.04358v4 (2020), Conjecture B.3, first sentence. The 2021 journal supplement reproduces it as Conjecture 3.3.",
+      "motivation": "The conjectured gap constrains how small a positive democracy coefficient can be as the number of arcs varies.",
+      "statement": "Let $G$ satisfy the assumptions below and let $A=(a_{ij})$ be its adjacency matrix, with rows indexed by sources and columns by destinations. Write $d_j=\\sum_i a_{ij}$ and $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$. The forward level vector $g$ minimizes $\\|Mx-d\\|_2$ and has least Euclidean norm among those minimizers. Define\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n\\qquad \\eta_b(G)=\\eta_f(G^{\\mathsf T}),\n$$\nwhere $G^{\\mathsf T}$ reverses every arc. Does each of $\\eta_f(G)$ and $\\eta_b(G)$ lie outside\n$$\n(0,2/m)\\cup(2/m,3/m)\n$$\nfor every such $G$? Both intervals are open.",
+      "title": "Moutsinas et al. Conjecture B.3 on excluded intervals for democracy coefficients"
+    },
+    "zh": {
+      "contribution": "题目询问任意具有正弧数的有限无权简单有向图的前向和后向民主系数是否都避开所给两个开区间。",
+      "credit": "Giannis Moutsinas、Choudhry Shuaib、Weisi Guo 和 Stephen Jarvis 在 arXiv:1908.04358v4（2020 年）的猜想 B.3 首句给出两个方向的公式。2021 年期刊补充材料的猜想 3.3 重述该命题。",
+      "motivation": "猜想用弧数限制严格为正的民主系数能取多小。",
+      "statement": "设 $G$ 满足下列假设，邻接矩阵为 $A=(a_{ij})$，行指标是起点，列指标是终点。记 $d_j=\\sum_i a_{ij}$ 和 $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$。前向层级向量 $g$ 使 $\\|Mx-d\\|_2$ 最小，并在所有最小化向量中具有最小的欧几里得范数。定义\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n\\qquad \\eta_b(G)=\\eta_f(G^{\\mathsf T}),\n$$\n其中 $G^{\\mathsf T}$ 由反转每条弧得到。对每个这样的 $G$，$\\eta_f(G)$ 和 $\\eta_b(G)$ 是否均不属于\n$$\n(0,2/m)\\cup(2/m,3/m)\n$$\n这两个开区间的并集？",
+      "title": "Moutsinas 等人的猜想 B.3（民主系数的排除区间）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-202852-924F-MoutsinasConjectureB3DemocracyCoefficientExcludedIntervals",
+  "review_scope": {
+    "boundary_cases": "The three displayed endpoints are allowed. Positivity of m is implicit in the original denominators. No weak connectivity condition occurs in the interval exclusion.",
+    "correspondence": {
+      "conclusion": "The forward and backward democracy coefficients each avoid the open intervals (0, 2/m) and (2/m, 3/m).",
+      "correspondence": "The binary adjacency matrix counts each arc once. Its transpose realizes the backward coefficient and preserves the denominator. The matrix norm and minimum-norm tie-break agree with the variational definition.",
+      "definitions": "Section 2 gives the graph convention. Definition 3.1 gives the two nested Euclidean minimizations. Definition 3.2 averages signed level differences over arcs.",
+      "hypotheses": "Finite loopless simple digraphs with unit arc weights and m > 0. Opposite arcs and disconnected graphs are allowed.",
+      "reviewer": "site-review-RFX5WqxBFxwCluJ_GUV09ta47CKKgbC6vv5lLsFk-ew",
+      "scope": "The first sentence of B.3 concerns both graph orientations. Its second sentence gives a separately registered equality characterization for m > 3.",
+      "source_statement": "ArXiv:1908.04358v4, Appendix B, printed p. 22, Conjecture B.3, first sentence and display."
+    },
+    "dependencies": "Section 2, notation on p. 5, §3 transpose symmetry, Definitions 3.1 and 3.2, and the fixed Conjecture B.3 display.",
+    "domains": "Fin n indexes any finite vertex set after relabeling. The admissible matrix has real entries 0 or 1 and a zero diagonal.",
+    "nonvacuity": "A one-arc graph satisfies the hypotheses and its two coefficients equal zero. The variational problem has exactly one minimum-norm least-squares solution in each orientation.",
+    "preparer": "site-publication-eb125a812120d6423453413a08ca270f9e31db45",
+    "reviewer": "site-review-RFX5WqxBFxwCluJ_GUV09ta47CKKgbC6vv5lLsFk-ew",
+    "source_sha256": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324",
+    "target_digest": "67668f0913d860c3e668befb57983b86b58da9e549eef37ea600affb2da5dc2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giannis Moutsinas",
+      "Choudhry Shuaib",
+      "Weisi Guo",
+      "Stephen Jarvis"
+    ],
+    "locator": "arXiv:1908.04358v4, Appendix B, printed p. 22, Conjecture B.3, first sentence and its displayed formula.",
+    "path": "README.md",
+    "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis give the two-coefficient statement in arXiv v4 (2020) and in the 2021 journal supplement, Conjecture 3.3. Their earlier arXiv v2 and v3, Conjecture 3.19, print the same intervals for a single quantity. The fixed v4 passage presents the two-coefficient claim as a conjecture.",
+    "revision": "eb125a812120d6423453413a08ca270f9e31db45",
+    "sha256": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324"
+  },
+  "source_digest": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324",
+  "sources": {
+    "README.md": {
+      "sha256": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Data.Matrix.Mul\n\nopen Matrix\n\n/-- The adjacency matrix of a loopless simple digraph with unit arc weights. -/\ndef MoutsinasIsUnweightedDigraph {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j, A i j = 0 ∨ A i j = 1) ∧ (∀ i, A i i = 0)\n\n/-- The in-degree of vertex j. -/\ndef moutsinasIndegree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (j : Fin n) : ℝ :=\n  ∑ i, A i j\n\n/-- The Euclidean residual for the transposed in-degree Laplacian. -/\nnoncomputable def moutsinasForwardResidual {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (x : Fin n → ℝ) : ℝ :=\n  let M := (Matrix.diagonal (moutsinasIndegree A) - A)ᵀ\n  ‖(WithLp.toLp 2 (M *ᵥ x - moutsinasIndegree A) : EuclideanSpace ℝ (Fin n))‖\n\n/-- A least-squares minimizer of minimum Euclidean norm. -/\ndef MoutsinasIsForwardLevels {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : Prop :=\n  (∀ x, moutsinasForwardResidual A g ≤ moutsinasForwardResidual A x) ∧\n    ∀ x, (∀ y, moutsinasForwardResidual A x ≤ moutsinasForwardResidual A y) →\n      ‖(WithLp.toLp 2 g : EuclideanSpace ℝ (Fin n))‖ ≤\n        ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n))‖\n\n/-- The number of arcs, expressed as a real sum of the binary adjacency entries. -/\ndef moutsinasArcCount {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  ∑ i, ∑ j, A i j\n\n/-- One minus the mean of destination level minus source level over the arcs. -/\nnoncomputable def moutsinasForwardDemocracy {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : ℝ :=\n  1 - (∑ i, ∑ j, A i j * (g j - g i)) / moutsinasArcCount A\n\n/-- Backward democracy uses the forward levels and coefficient of the reversed graph. -/\nnoncomputable def moutsinasBackwardDemocracy {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (γ : Fin n → ℝ) : ℝ :=\n  moutsinasForwardDemocracy Aᵀ γ\n\ndef MoutsinasAvoidsDemocracyIntervals (m η : ℝ) : Prop :=\n  η ∉ Set.Ioo 0 (2 / m) ∪ Set.Ioo (2 / m) (3 / m)\n\n/-- Moutsinas et al., arXiv:1908.04358v4, Conjecture B.3, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    MoutsinasIsUnweightedDigraph A →\n    0 < moutsinasArcCount A →\n    (∀ g, MoutsinasIsForwardLevels A g →\n      MoutsinasAvoidsDemocracyIntervals (moutsinasArcCount A) (moutsinasForwardDemocracy A g)) ∧\n    (∀ γ, MoutsinasIsForwardLevels Aᵀ γ →\n      MoutsinasAvoidsDemocracyIntervals (moutsinasArcCount A) (moutsinasBackwardDemocracy A γ))\n",
+    "state": "preparing",
+    "target_digest": "67668f0913d860c3e668befb57983b86b58da9e549eef37ea600affb2da5dc2f"
+  },
+  "target_id": "proposition"
+}

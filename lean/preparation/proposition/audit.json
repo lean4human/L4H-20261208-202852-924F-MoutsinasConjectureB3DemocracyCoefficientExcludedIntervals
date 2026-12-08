@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs, isolated vertices and antiparallel arcs are included. An edgeless graph is outside the quotient's domain.",
+      "clause": "digraph-domain",
+      "conclusion": "The same graph domain governs both orientations.",
+      "definitions": "Binary entries represent unit arcs, the diagonal is zero, and their real sum is the integer arc count.",
+      "dependencies": "Section 2, the notation on p. 5, §3 footnote 1, and Conjecture B.3.",
+      "hypotheses": "Strictly positive arc count makes both the arc mean and the endpoints defined.",
+      "nonvacuity": "A single directed arc on two vertices is in the domain.",
+      "quantifiers": "Every finite vertex count and every adjacency matrix on Fin n.",
+      "scope_and_credit": "Moutsinas, Shuaib, Guo and Jarvis's unweighted simple digraph convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The residual may be nonzero. A singular Laplacian and nonunique residual minimizers are allowed.",
+      "clause": "forward-levels",
+      "conclusion": "Select the residual minimizer of least Euclidean norm, as in Definition 3.1.",
+      "definitions": "The source is the row index. The indegree is the column sum, M is the transposed indegree Laplacian and WithLp uses the Euclidean norm.",
+      "dependencies": "Notation on p. 5 and the variational definition on p. 6.",
+      "hypotheses": "There is no nonsingularity or exact solvability hypothesis.",
+      "nonvacuity": "Orthogonal projection onto the image gives a residual minimizer, and projecting off the kernel selects the unique minimizer of least norm.",
+      "quantifiers": "The first inequality ranges over all real vectors. The second ranges over all residual minimizers.",
+      "scope_and_credit": "The forward hierarchy of Definition 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arcs with coincident differences retain their multiplicities.",
+      "clause": "forward-democracy",
+      "conclusion": "The coefficient is one minus the mean over arcs.",
+      "definitions": "Each arc contributes its destination level minus its source level once. A zero entry contributes zero.",
+      "dependencies": "Definition 3.2 on p. 8 and weighted arc sums in Lemma B.2.",
+      "hypotheses": "All present arcs have weight one and m is positive.",
+      "nonvacuity": "A single directed arc has minimum-norm levels −1/2 and 1/2 in arc order, yielding coefficient zero.",
+      "quantifiers": "For each admissible matrix and its forward level vector.",
+      "scope_and_credit": "The specialization of the authors' forward coefficient to unit weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite arcs and isolated vertices are preserved under reversal.",
+      "clause": "backward-democracy",
+      "conclusion": "On the original arc i → j the backward difference is γ_i − γ_j.",
+      "definitions": "Transpose reindexes arc sums, preserves m, and turns the forward residual into the outdegree-Laplacian residual of Definition 3.1.",
+      "dependencies": "Section 3's transpose convention, Definition 3.1's variational form, and Definition 3.2.",
+      "hypotheses": "Transposition preserves looplessness and binary entries.",
+      "nonvacuity": "The reverse of a single-arc graph is also a single-arc graph, with backward coefficient zero.",
+      "quantifiers": "For each admissible matrix and every minimum-norm forward level vector of its transpose.",
+      "scope_and_credit": "The authors' backward coefficient. The variational Λ in Definition 3.1 determines the operator where the following pseudoinverse shorthand prints L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open intervals allow 0, 2/m and 3/m. The following sentence asks for a characterization at 2/m when m > 3.",
+      "clause": "open-intervals",
+      "conclusion": "Each coefficient lies outside the union of the two open intervals.",
+      "definitions": "Both sets are strict real open intervals with the same positive arc count in all denominators.",
+      "dependencies": "Appendix B, Conjecture B.3, first sentence and display, p. 22. Journal supplement, Conjecture 3.3, p. 8.",
+      "hypotheses": "The first sentence applies for m > 0, including m ≤ 3.",
+      "nonvacuity": "One arc attains zero. The graph consisting of two opposite arcs has coefficient 1 and m = 2, attaining 2/m.",
+      "quantifiers": "For every admissible graph, the exclusion holds for each of the two coefficients.",
+      "scope_and_credit": "The two-coefficient formulation of Moutsinas, Shuaib, Guo and Jarvis in arXiv v4 (2020). ArXiv v2 and v3 have a single-quantity antecedent from 2019.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c6b5b86bcdd00603621ae18604741abf0b08ecfb0b715ef0ac9f9617a0fce05d",
+  "repository": "lean4human/L4H-20261208-202852-924F-MoutsinasConjectureB3DemocracyCoefficientExcludedIntervals",
+  "reviewer_operation": "site-review-RFX5WqxBFxwCluJ_GUV09ta47CKKgbC6vv5lLsFk-ew",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v4 first sentence quantifies over directed unweighted graphs and excludes the same two intervals for each coefficient. The frozen English and Chinese source text and Lean target preserve all of these conditions. Positivity makes the mean and endpoints defined. The nested minimum-norm least-squares definition applies to every finite matrix by orthogonal projection onto its image and off its kernel. The backward formula follows from reversing arcs and preserving m. Independent Lean 4.35.0 checks confirm the backward operator and signed sum, equivalence to the universal forward claim, and admissibility of all three endpoints. The source authors' equality characterization is a distinct subquestion. The two fixed TrureTuring results concern Conjecture 3.6 and provide different conclusions.",
+  "source_digest": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324",
+  "target_id": "proposition"
+}
