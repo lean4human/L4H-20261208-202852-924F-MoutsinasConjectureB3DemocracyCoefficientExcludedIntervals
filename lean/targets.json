@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-202852-924F-MoutsinasConjectureB3DemocracyCoefficientExcludedIntervals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ satisfy the assumptions below and let $A=(a_{ij})$ be its adjacency matrix, with rows indexed by sources and columns by destinations. Write $d_j=\\sum_i a_{ij}$ and $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$. The forward level vector $g$ minimizes $\\|Mx-d\\|_2$ and has least Euclidean norm among those minimizers. Define\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n\\qquad \\eta_b(G)=\\eta_f(G^{\\mathsf T}),\n$$\nwhere $G^{\\mathsf T}$ reverses every arc. Does each of $\\eta_f(G)$ and $\\eta_b(G)$ lie outside\n$$\n(0,2/m)\\cup(2/m,3/m)\n$$\nfor every such $G$? Both intervals are open.",
+          "title": "Moutsinas et al. Conjecture B.3 on excluded intervals for democracy coefficients",
+          "value": "The exclusion would force each strictly positive coefficient either to equal $2/m$ or to be at least $3/m$. It links the smallest positive values of these graph metrics to the number of arcs."
+        },
+        "zh": {
+          "statement": "设 $G$ 满足下列假设，邻接矩阵为 $A=(a_{ij})$，行指标是起点，列指标是终点。记 $d_j=\\sum_i a_{ij}$ 和 $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$。前向层级向量 $g$ 使 $\\|Mx-d\\|_2$ 最小，并在所有最小化向量中具有最小的欧几里得范数。定义\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n\\qquad \\eta_b(G)=\\eta_f(G^{\\mathsf T}),\n$$\n其中 $G^{\\mathsf T}$ 由反转每条弧得到。对每个这样的 $G$，$\\eta_f(G)$ 和 $\\eta_b(G)$ 是否均不属于\n$$\n(0,2/m)\\cup(2/m,3/m)\n$$\n这两个开区间的并集？",
+          "title": "Moutsinas 等人的猜想 B.3（民主系数的排除区间）",
+          "value": "若排除成立，每个严格为正的系数要么等于 $2/m$，要么至少为 $3/m$。这把两个图指标的最小正值与弧数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giannis Moutsinas",
+          "Choudhry Shuaib",
+          "Weisi Guo",
+          "Stephen Jarvis"
+        ],
+        "locator": "arXiv:1908.04358v4, Appendix B, printed p. 22, Conjecture B.3, first sentence and its displayed formula.",
+        "path": "README.md",
+        "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis give the two-coefficient statement in arXiv v4 (2020) and in the 2021 journal supplement, Conjecture 3.3. Their earlier arXiv v2 and v3, Conjecture 3.19, print the same intervals for a single quantity. The fixed v4 passage presents the two-coefficient claim as a conjecture.",
+        "revision": "eb125a812120d6423453413a08ca270f9e31db45",
+        "sha256": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324"
+      },
+      "state": "preparing",
+      "target_digest": "67668f0913d860c3e668befb57983b86b58da9e549eef37ea600affb2da5dc2f"
+    }
+  }
 }
