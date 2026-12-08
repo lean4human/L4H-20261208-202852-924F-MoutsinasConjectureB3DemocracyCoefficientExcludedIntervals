@@ -24,6 +24,30 @@
           "value": "若排除成立，每个严格为正的系数要么等于 $2/m$，要么至少为 $3/m$。这把两个图指标的最小正值与弧数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The three displayed endpoints are allowed. Positivity of m is implicit in the original denominators. No weak connectivity condition occurs in the interval exclusion.",
+        "correspondence": {
+          "conclusion": "The forward and backward democracy coefficients each avoid the open intervals (0, 2/m) and (2/m, 3/m).",
+          "correspondence": "The binary adjacency matrix counts each arc once. Its transpose realizes the backward coefficient and preserves the denominator. The matrix norm and minimum-norm tie-break agree with the variational definition.",
+          "definitions": "Section 2 gives the graph convention. Definition 3.1 gives the two nested Euclidean minimizations. Definition 3.2 averages signed level differences over arcs.",
+          "hypotheses": "Finite loopless simple digraphs with unit arc weights and m > 0. Opposite arcs and disconnected graphs are allowed.",
+          "reviewer": "site-review-RFX5WqxBFxwCluJ_GUV09ta47CKKgbC6vv5lLsFk-ew",
+          "scope": "The first sentence of B.3 concerns both graph orientations. Its second sentence gives a separately registered equality characterization for m > 3.",
+          "source_statement": "ArXiv:1908.04358v4, Appendix B, printed p. 22, Conjecture B.3, first sentence and display."
+        },
+        "dependencies": "Section 2, notation on p. 5, §3 transpose symmetry, Definitions 3.1 and 3.2, and the fixed Conjecture B.3 display.",
+        "domains": "Fin n indexes any finite vertex set after relabeling. The admissible matrix has real entries 0 or 1 and a zero diagonal.",
+        "evidence": {
+          "audit_sha256": "f9106ee84ce374cf6eeefa4374cca97ca86f41a7ae09aa4ee8941d1ade931cdb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c6b5b86bcdd00603621ae18604741abf0b08ecfb0b715ef0ac9f9617a0fce05d"
+        },
+        "nonvacuity": "A one-arc graph satisfies the hypotheses and its two coefficients equal zero. The variational problem has exactly one minimum-norm least-squares solution in each orientation.",
+        "preparer": "site-publication-eb125a812120d6423453413a08ca270f9e31db45",
+        "reviewer": "site-review-RFX5WqxBFxwCluJ_GUV09ta47CKKgbC6vv5lLsFk-ew",
+        "source_sha256": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324",
+        "target_digest": "67668f0913d860c3e668befb57983b86b58da9e549eef37ea600affb2da5dc2f"
+      },
       "source": {
         "authors": [
           "Giannis Moutsinas",
@@ -37,7 +61,7 @@
         "revision": "eb125a812120d6423453413a08ca270f9e31db45",
         "sha256": "f19d544467c3d6fdfca142c1603bfd00741acf8746c0131d60ae5782d5b32324"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "67668f0913d860c3e668befb57983b86b58da9e549eef37ea600affb2da5dc2f"
     }
   }
